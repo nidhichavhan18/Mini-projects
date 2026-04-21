@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Neon Password Generator</title>
+    <link rel="stylesheet" href="genrate.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>🔐 Password Generator</h2>
+
+        <p>Password Length: <span id="lenValue">12</span></p>
+        <input type="range" id="length" min="6" max="20">
+
+        <div class="option">
+            <span>Lowercase Letters</span>
+            <input type="checkbox" id="lower" checked>
+        </div>
+
+        <div class="option">
+            <span>Uppercase Letters</span>
+            <input type="checkbox" id="upper" checked>
+        </div>
+
+        <div class="option">
+            <span>Numbers</span>
+            <input type="checkbox" id="num" checked>
+        </div>
+
+        <div class="option" <span>>Special Characters</span>
+            <input type="checkbox" id="special" checked>
+        </div>
+
+        <button id="generateBtn">Generate Password</button>
+        <button id="copyBtn">Copy Password</button>
+
+        <input id="output" readonly value="Generate password">
+
+    </div>
+
+    <script>
+
+        const LOWER = "abcdefghijklmnopqrstuvwxyz";
+        const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const NUM = "0123456789";
+        const SPECIAL = "!@#$%^&*()_+[]{}<>?";
+
+        const slider = document.getElementById("length");
+        const lenValue = document.getElementById("lenValue");
+        const output = document.getElementById("output");
+
+        const lower = document.getElementById("lower");
+        const upper = document.getElementById("upper");
+        const num = document.getElementById("num");
+        const special = document.getElementById("special");
+
+        const generateBtn = document.getElementById("generateBtn");
+        const copyBtn = document.getElementById("copyBtn");
+
+        slider.oninput = () => lenValue.textContent = slider.value;
+
+        function rand(str) {
+            return str[Math.floor(Math.random() * str.length)];
+        }
+
+        function shuffle(str) {
+            return str.split('').sort(() => Math.random() - 0.5).join('');
+        }
+
+        function generate() {
+
+            let length = +slider.value;
+
+            if (!lower.checked && !upper.checked && !num.checked && !special.checked) {
+                alert("Select at least one option");
+                return;
+            }
+
+            let pools = [];
+            let password = "";
+
+            if (lower.checked) { pools.push(LOWER); password += rand(LOWER); }
+            if (upper.checked) { pools.push(UPPER); password += rand(UPPER); }
+            if (num.checked) { pools.push(NUM); password += rand(NUM); }
+            if (special.checked) { pools.push(SPECIAL); password += rand(SPECIAL); }
+
+            let all = pools.join("  ");
+
+            while (password.length < length) {
+                password += rand(all);
+            }
+
+            password = shuffle(password);
+            output.value = password;
+        }
+
+        function copy() {
+            if (output.value === "Generate password") {
+                alert("Generate password first");
+                return;
+            }
+            navigator.clipboard.writeText(output.value);
+            copyBtn.textContent = "Copied ✓";
+            setTimeout(() => copyBtn.textContent = "Copy Password", 1500);
+        }
+
+        generateBtn.onclick = generate;
+        copyBtn.onclick = copy;
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Async Example</title>
+    
+</head>
+<body>
+
+    <h2>Asynchronous Example</h2>
+
+    <button onclick="loadData()">Load Data</button>
+
+    <div id="output"></div>
+
+<script>
+
+function fakeApiCall(){
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve("✅ Data Loaded Successfully!");
+        }, 2000);
+    });
+}
+    
+async function loadData(){
+    const output = document.getElementById("output");
+
+    output.innerText = "⏳ Loading...";
+
+    const result = await fakeApiCall();
+
+    output.innerText = result;
+}
+
+</script>
+
+</body>
+</html>

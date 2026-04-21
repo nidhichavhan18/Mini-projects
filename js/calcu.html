@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <link rel="stylesheet" href="calcu.css">
+</head>
+
+<body>
+    <div class="box">
+        <h3>calculator</h3>
+
+        <div class="display">
+            <input type="text" id="display" disabled>
+        </div>
+        <br>
+        <div classs="btncontainer">
+            <div class="buttongroup">
+                <input class="button" type="button" value="7" onclick="todisplay('7')">
+                <input class="button" type="button" value="8" onclick="todisplay('8')">
+                <input class="button" type="button" value="9" onclick="todisplay('9')">
+                <input class="button" type="button" value="+" onclick="todisplay('+')">
+            </div>
+            <div class="buttongroup">
+                <input class="button" type="button" value="4" onclick="todisplay('4')">
+                <input class="button" type="button" value="5" onclick="todisplay('5')">
+                <input class="button" type="button" value="6" onclick="todisplay('6')">
+                <input class="button" type="button" value="-" onclick="todisplay('-')">
+            </div>
+            <div class="buttongroup">
+
+                <input class="button" type="button" value="1" onclick="todisplay('1')">
+                <input class="button" type="button" value="2" onclick="todisplay('2')">
+                <input class="button" type="button" value="3" onclick="todisplay('3')">
+                <input class="button" type="button" value="*" onclick="todisplay('*')">
+
+            </div>
+            <div class="buttongroup">
+                <input class="button" type="button" value="c" onclick="(clearDisplay)">
+                <input class="button" type="button" value="0" onclick="todisplay('0')">
+                <input class="button" type="button" value="=" onclick="calculate()">
+                <input class="button" type="button" value="/" onclick="todisplay('/')">
+            </div>
+        </div>
+    </div>
+    <script>
+        const display = document.getElementById('display');
+        function todisplay(value) {
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function calculate() {
+            try {
+                display.value = eval(display.value);
+            } catch {
+                display.value = "error";
+            }
+        }
+    </script>
+</body>
+
+</html>

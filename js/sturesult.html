@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>student result</title>
+</head>
+
+<body>
+    <h3>Result</h3><br>
+    <div class="subject">
+        <lable>English</lable> <input type="number" placeholder="Enter marks of english" id="english"> <br>
+        <lable>Hindi</lable> <input type="number" placeholder="Enter marks of hindi" id="hindi"> <br>
+        <lable>Maths</lable> <input type="number" placeholder="Enter marks of mathematics" id="mathematics"> <br>
+        <lable>Science</lable> <input type="number" placeholder="Enter marks of science" id="science"> <br>
+        <lable>Computer</lable> <input type="number" placeholder="Enter marks of computer" id="computers"> <br>
+        <button ondblclick="total()">submit</button>
+    </div>
+    <h1 id="result"></h1>
+    <script>
+        function total() {
+            var result;
+            let a = Number(document.getElementById('english').value);
+            let b = Number(document.getElementById('hindi').value);
+            let c = Number(document.getElementById('mathematics').value);
+            let d = Number(document.getElementById('science').value);
+            let e = Number(document.getElementById('computers').value);
+            if (a === 0 || b === 0 || c === 0 || d === 0 || e === 0) {
+                alert("Please enter all marks");
+                return;
+            }
+            let totalmarks = a + b + c + d + e
+            let data = (a + b + c + d + e) / 5;
+            document.getElementById('result').innerHTML =
+                "Total Marks: " + totalmarks + "<br>Average: " + data + "%";
+            if (a >= 0 && a <= 100) {
+                if (a <= 100 && a > 90) {
+                    result = "your grade is 'A' ";
+                }
+                else if (a <= 90 && a > 80) {
+                    result = "your grade is 'B' ";
+
+                }
+                else if (a <= 80 && a > 70) {
+                    result = "your grade is 'C' ";
+
+                }
+                else if (a <= 70 && a > 60) {
+                    result = "your grade is 'D' ";
+
+                }
+                else {
+                    result = "you fail ";
+
+                }
+            }
+            else {
+                result = "invalid marks ";
+            }
+            document.getElementById('result').innerHTML = result +
+            (a+b+c+d+e);
+            // document.getElementById('result').innerText = totalmarks;
+            //  document.getElementById('result').innerText = data;
+        }
+    </script>
+</body>
+</html>

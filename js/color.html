@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Color Changer</title>
+<style>
+    body{
+font-family: Arial;
+text-align:center;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:0.5s;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+background:#3498db;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2980b9;
+}
+</style>
+<!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Background Color Changer</h1>
+
+<button onclick="changeColor()">Change Color</button>
+
+</div>
+<script>
+    function changeColor(){
+
+const colors = [ "black","red","blue","green","yellow","purple","orange","pink"];
+
+let random = Math.floor(Math.random() * colors.length);
+
+document.body.style.backgroundColor = colors[random];
+
+}
+</script>
+<!-- <script src="script.js"></script> -->
+
+</body>
+</html>

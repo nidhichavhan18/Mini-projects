@@ -1,0 +1,64 @@
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    font-family:Arial,sans-serif;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    background:rgba(0,0,0,0.3);
+    padding:40px;
+    border-radius:15px;
+    color:white;
+    position:relative;
+    z-index:2;
+}
+
+#display{
+    font-size:40px;
+    margin-bottom:20px;
+    letter-spacing:2px;
+}
+
+button{
+    padding:10px 20px;
+    margin:5px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.start{background:#28a745;color:white;}
+.stop{background:#dc3545;color:white;}
+.reset{background:#ffc107;color:black;}
+
+button:hover{opacity:0.8;}
+
+
+/* -------- BUBBLES -------- */
+
+.bubble{
+    position:fixed;
+    bottom:-100px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    animation:floatUp linear infinite;
+    z-index:0;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}

@@ -1,0 +1,143 @@
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+.container {
+   background: linear-gradient(45deg, rgb(238, 6, 238), rgb(4, 255, 4));
+   height: 100vh;
+   width: 100%;
+   display: flex;
+   flex-direction: row;
+   justify-content: space-evenly;
+   align-items: center;
+   flex-wrap: wrap;
+}
+
+.box1 {
+   height: 100px;
+   width: 100px;
+   background-color: black;
+   transition: all 1s ease-in-out;
+   animation: lefttoright 2s ease-in-out;
+   animation-delay: 0.5s;
+}
+
+.box1:hover {
+   transform: translateY(-100px);
+}
+
+.box2 {
+   height: 100px;
+   width: 100px;
+   background-color: black;
+   transition: all 1s ease-in-out;
+   animation: bottomtotop 2s ease-in-out;
+   animation-delay: 1s;
+}
+
+.box2:hover {
+   transform: translateY(100px);
+}
+
+.box3 {
+   height: 100px;
+   width: 100px;
+   background-color: black;
+   transition: all 1s ease-in-out;
+   animation: scaleup 2s ease-in-out;
+   animation-delay: 1.5s;
+}
+
+.box3:hover {
+   transform: rotate(360deg);
+}
+
+.box4 {
+   height: 100px;
+   width: 100px;
+   background-color: black;
+   transition: all 1s ease-in-out;
+   animation: toptobottom 2s ease-in-out;
+   animation-delay: 1s;
+
+}
+
+.box4:hover {
+   transform: scale(1.5);
+}
+
+.box5 {
+   height: 100px;
+   width: 100px;
+   background-color: black;
+   transition: all 1s ease-in-out;
+   animation: righttoleft 2s ease-in-out;
+   animation-delay: 0.5s;
+
+}
+
+.box5:hover {
+   transform: skew(20deg, 20deg);
+}
+
+@keyframes lefttoright {
+   0% {
+      opacity: 0;
+      transform: translateX(-500px);
+   }
+
+   100% {
+      opacity: 1;
+      transform: translateX(0px);
+   }
+}
+
+@keyframes righttoleft {
+   0% {
+      opacity: 0;
+      transform: translateX(500px);
+   }
+
+   100% {
+      opacity: 1;
+      transform: translateX(0px);
+   }
+}
+
+@keyframes toptobottom {
+   0% {
+      opacity: 0;
+      transform: translateY(-500px);
+   }
+
+   100% {
+      opacity: 1;
+      transform: translateY(0px);
+   }
+}
+
+@keyframes bottomtotop {
+   0% {
+      opacity: 0;
+      transform: translateY(500px);
+   }
+
+   100% {
+      opacity: 1;
+      transform: translateY(0px);
+   }
+}
+
+@keyframes scaleup {
+   0% {
+      opacity: 0;
+      transform: scale(0);
+   }
+
+   100% {
+      opacity: 1;
+      transform: scale(1);
+   }
+}

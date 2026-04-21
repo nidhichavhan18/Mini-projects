@@ -1,0 +1,28 @@
+/* Basic reset */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+}
+
+/* Box style */
+.box {
+    width: 100px;
+    height: 100px;
+    background-color: blue;
+    border-radius: 10px;
+    
+    /* Transition applied here */
+    transition: all 1s ease; /* Smoothly animate all properties over 1 second */
+}
+
+/* Hover effect */
+.box:hover {
+    background-color: red;  /* Color change */
+   /* width: 150px;            Width increase */
+   /* height: 150px;           Height increase */
+   /* border-radius: 50%;      Shape becomes circle */
+    
+}

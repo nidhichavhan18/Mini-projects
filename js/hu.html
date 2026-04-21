@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Age Calculator</title>
+</head>
+
+<body>
+
+    <h2>Age Calculator</h2>
+
+    <label>Enter Date of Birth:</label>
+    <input type="date" id="dob">
+    <br><br>
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <p id="result"></p>
+
+    <script>
+        function calculateAge() {
+            var dobValue = document.getElementById("dob").value;
+            var result = document.getElementById("result");
+
+            if (dobValue === "") {
+                result.innerHTML = "Please select your date of birth.";
+                return;
+            }
+
+            var dob = new Date(dobValue);
+            var today = new Date();
+
+            if (dob > today) {
+                result.innerHTML = "Date of birth cannot be in the future.";
+                return;
+            }
+
+            var years = today.getFullYear() - dob.getFullYear();
+            var months = today.getMonth() - dob.getMonth();
+            var days = today.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                var lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += lastMonth.getDate();
+            }
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            result.innerHTML = "You are " + years + " years, " + months + " months, and " + days + " days old.";
+        }
+    </script>
+
+</body>
+
+</html>

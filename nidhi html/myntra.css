@@ -1,0 +1,74 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(154, 133, 133);
+}
+
+.navbar {
+    height: 65px;
+    width: 100%;
+    background-color: rgb(187, 187, 110);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navleft {
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 50px;
+    gap: 50px;
+
+}
+
+.myntraimg {
+    height: 50px;
+    width: auto;
+
+}
+
+.navleft ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    list-style-type: none;
+    gap: 10px;
+}
+
+.navleft ul li {
+    font-size: 14px;
+}
+
+.navright {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-right: 50px;
+    gap: 10px;
+}
+.navoption{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.navoption img{
+    height: 20px;
+    width: 20px;
+}
+.search{
+    border-radius: 10px;
+    margin-left: 40px;
+    
+}
+.product{
+height: 50px;
+width: 50px;
+}

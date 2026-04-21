@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Counter App</title>
+<style>
+    body{
+font-family: Arial;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+#count{
+font-size:60px;
+margin:20px 0;
+color:#333;
+}
+
+button{
+padding:10px 20px;
+margin:5px;
+border:none;
+background:#3498db;
+color:white;
+font-size:16px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2980b9;
+}
+</style>
+<!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Counter App</h1>
+
+<p id="count">0</p>
+
+<div class="buttons">
+<button onclick="increase()">Increase</button>
+<button onclick="decrease()">Decrease</button>
+<button onclick="reset()">Reset</button>
+</div>
+
+</div>
+<script>
+    let count = 0;
+
+const value = document.getElementById("count");
+
+function increase(){
+count++;
+value.textContent = count;
+}
+
+function decrease(){
+count--;
+value.textContent = count;
+}
+
+function reset(){
+count = 0;
+value.textContent = count;
+}
+</script>
+<!-- <script src="script.js"></script> -->
+
+</body>
+</html>

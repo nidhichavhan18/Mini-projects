@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Professional Password System</title>
+</head>
+<body>
+
+    <h2>Create Password</h2>
+    <input type="password" id="createPass" placeholder="Create Strong Password">
+    <button onclick="togglePassword('createPass', this)">Show</button>
+    <button onclick="savePassword()">Save Password</button>
+
+    <h2>Login</h2>
+    <input type="password" id="checkPass" placeholder="Enter Password">
+    <button onclick="togglePassword('checkPass', this)">Show</button>
+    <button onclick="checkPassword()">Login</button>
+
+    <p id="message"></p>
+
+    <script>
+        let savedPassword = "";
+
+        function savePassword() {
+            let password = document.getElementById("createPass").value;
+            let message = document.getElementById("message");
+
+            // Validation
+            if (password === "") {
+                message.innerHTML = "❌ Password cannot be empty!";
+                return;
+            }
+
+            if (password.length < 8) {
+                message.innerHTML = "❌ Password must be at least 8 characters!";
+                return;
+            }
+
+            if (!/[A-Z]/.test(password)) {
+                message.innerHTML = "❌ Must contain at least 1 uppercase letter!";
+                return;
+            }
+
+            if (!/[0-9]/.test(password)) {
+                message.innerHTML = "❌ Must contain at least 1 number!";
+                return;
+            }
+
+            savedPassword = password;
+            message.innerHTML = "✅ Strong Password Saved Successfully!";
+        }
+
+        function checkPassword() {
+            let entered = document.getElementById("checkPass").value;
+            let message = document.getElementById("message");
+
+            if (entered === "") {
+                message.innerHTML = "❌ Please enter password!";
+                return;
+            }
+
+            if (entered === savedPassword) {
+                message.innerHTML = "✅ Login Successful!";
+            } else {
+                message.innerHTML = "❌ Incorrect Password!";
+            }
+        }
+
+        function togglePassword(id, btn) {
+            let input = document.getElementById(id);
+
+            if (input.type === "password") {
+                input.type = "text";
+                btn.innerHTML = "Hide";
+            } else {
+                input.type = "password";
+                btn.innerHTML = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>

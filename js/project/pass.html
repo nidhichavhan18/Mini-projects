@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Password System</title>
+    <link rel="stylesheet" href="pass.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Create Account</h2>
+
+    <input type="password" id="createPass" placeholder="Create Password" oninput="checkStrength()">
+    <button class="toggle-btn" onclick="togglePassword('createPass', this)">Show</button>
+
+    <input type="password" id="confirmPass" placeholder="Confirm Password">
+    <button class="toggle-btn" onclick="togglePassword('confirmPass', this)">Show</button>
+
+    <p id="strength"></p>
+    <button class="primary-btn" onclick="savePassword()">Register</button>
+
+    <hr>
+
+    <h2>Login</h2>
+
+    <input type="password" id="checkPass" placeholder="Enter Password">
+    <button class="toggle-btn" onclick="togglePassword('checkPass', this)">Show</button>
+
+    <button class="primary-btn" id="loginBtn" onclick="checkPassword()">Login</button>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+let attempts = 0;
+
+function checkStrength() {
+    let password = document.getElementById("createPass").value;
+    let strengthText = document.getElementById("strength");
+
+    if (
+        password.length >= 8 &&
+        /[A-Z]/.test(password) &&
+        /[a-z]/.test(password) &&
+        /[0-9]/.test(password) &&
+        /[!@#$%^&*(),.?":{}|<>]/.test(password) &&
+        !password.includes(" ")
+    ) {
+        strengthText.innerHTML = "Strong Password ✅";
+        strengthText.style.color = "green";
+    } else {
+        strengthText.innerHTML = "Weak Password ❌";
+        strengthText.style.color = "red";
+    }
+}
+
+function savePassword() {
+    let password = document.getElementById("createPass").value;
+    let confirm = document.getElementById("confirmPass").value;
+    let message = document.getElementById("message");
+
+    if (password === "" || confirm === "") {
+        message.innerHTML = "Fields cannot be empty!";
+        return;
+    }
+
+    if (password.length < 8) {
+        message.innerHTML = "Minimum 8 characters required!";
+        return;
+    }
+
+    if (password.includes(" ")) {
+        message.innerHTML = "Password cannot contain spaces!";
+        return;
+    }
+
+    if (!/[A-Z]/.test(password)) {
+        message.innerHTML = "Must contain at least 1 Uppercase letter!";
+        return;
+    }
+
+    if (!/[a-z]/.test(password)) {
+        message.innerHTML = "Must contain at least 1 Lowercase letter!";
+        return;
+    }
+
+    if (!/[0-9]/.test(password)) {
+        message.innerHTML = "Must contain at least 1 Number!";
+        return;
+    }
+
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+        message.innerHTML = "Must contain at least 1 Special Character!";
+        return;
+    }
+
+    if (password !== confirm) {
+        message.innerHTML = "Passwords do not match!";
+        return;
+    }
+
+    localStorage.setItem("userPassword", password);
+    message.innerHTML = "Account Created Successfully 🎉";
+}
+
+function checkPassword() {
+    let entered = document.getElementById("checkPass").value;
+    let savedPassword = localStorage.getItem("userPassword");
+    let message = document.getElementById("message");
+    let loginBtn = document.getElementById("loginBtn");
+
+    if (entered === savedPassword) {
+        message.innerHTML = "Login Successful ✅";
+        attempts = 0;
+        document.getElementById("checkPass").value = "";
+    } else {
+        attempts++;
+        message.innerHTML = "Wrong Password! Attempt: " + attempts;
+
+        if (attempts >= 3) {
+            message.innerHTML = "Account Locked 🔒 (3 Wrong Attempts)";
+            loginBtn.disabled = true;
+        }
+    }
+}
+
+function togglePassword(id, btn) {
+    let input = document.getElementById(id);
+
+    if (input.type === "password") {
+        input.type = "text";
+        btn.innerHTML = "Hide";
+    } else {
+        input.type = "password";
+        btn.innerHTML = "Show";
+    }
+}
+
+document.getElementById("checkPass").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        checkPassword();
+    }
+});
+
+</script>
+
+</body>
+</html>
+BMI Calculator
+Login Form Validation

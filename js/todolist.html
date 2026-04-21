@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Todo List</title>
+    <link rel="stylesheet" href="todo.css">
+</head>
+
+<body>
+
+    <h2>To Do List</h2>
+
+    <input id="taskInput" type="text">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+
+    <!-- OPTIONS AT BOTTOM (after all list) -->
+    <br>
+    <button onclick="completeTask()">Complete</button>
+    <button onclick="incompleteTask()">Incomplete</button>
+    <button onclick="deleteTask()">Delete</button>
+
+    <script>
+
+        function addTask() {
+            var text = document.getElementById("taskInput").value.trim();
+            if (text === "") return;
+
+            var li = document.createElement("li");
+
+            // checkbox to select task
+            var check = document.createElement("input");
+            check.type = "checkbox";
+
+            var span = document.createElement("span");
+            span.textContent = " " + text;
+
+            li.appendChild(check);
+            li.appendChild(span);
+
+            document.getElementById("taskList").appendChild(li);
+            document.getElementById("taskInput").value = "";
+        }
+
+        // COMPLETE selected
+        function completeTask() {
+            var items = document.querySelectorAll("#taskList li");
+            items.forEach(function (li) {
+                var cb = li.querySelector("input");
+                var span = li.querySelector("span");
+                if (cb.checked) {
+                    span.style.textDecoration = "line-through";
+                }
+            });
+        }
+
+        // INCOMPLETE selected
+        function incompleteTask() {
+            var items = document.querySelectorAll("#taskList li");
+            items.forEach(function (li) {
+                var cb = li.querySelector("input");
+                var span = li.querySelector("span");
+                if (cb.checked) {
+                    span.style.textDecoration = "none";
+                }
+            });
+        }
+
+        // DELETE selected
+        function deleteTask() {
+            var items = document.querySelectorAll("#taskList li");
+            items.forEach(function (li) {
+                var cb = li.querySelector("input");
+                if (cb.checked) {
+                    li.remove();
+                }
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>
